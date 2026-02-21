@@ -6,7 +6,8 @@ class Par:
         self.obj_type = obj_type
 
     def to_json(self):
-        return json.dumps(self.__dict__)
+        return self.__dict__
+        #return json.dumps(self.__dict__)
 
     def get_backup(self):
         print(f"Backup {self.obj_type} eseguito")

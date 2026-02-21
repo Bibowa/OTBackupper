@@ -4,6 +4,8 @@ from backupper.database.structure import NAME_DB
 from backupper.database import action
 from getpass import getpass
 
+from backupper.models import obj_par
+
 
 ### DATABASE
 def database_step():
@@ -13,7 +15,10 @@ def database_step():
 
         db = action.retrieve(pwd_1)
         print(type(db))
-        db["entries"] = [1]
+        #db["entries"] = [1]
+
+        a = obj_par.IgnitionPar("abcd1234")
+        db["entries"] = [a.to_json()]
 
         action.close(pwd_1, db)
 
