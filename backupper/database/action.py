@@ -1,6 +1,7 @@
 # Libreria base database
-from backupper.models.structure_db import NAME_DB, EMPTY_DB
-from backupper.utils import crypt_db, crypt
+from backupper.database import crypt
+from backupper.database.structure import NAME_DB, EMPTY_DB
+from backupper.utils import keygen
 import json
 import os
 
@@ -10,7 +11,7 @@ def initialize(pwd):
     key = crypt.derive_key(pwd, salt)
 
     plaintext = json.dumps(EMPTY_DB).encode('utf-8')
-    nonce, ciphertext = crypt_db.encrypt(plaintext, key)
+    nonce, ciphertext = crypt.encrypt(plaintext, key)
     with open(NAME_DB, "wb") as f:
         f.write(salt + nonce + ciphertext)
     
@@ -22,10 +23,10 @@ def initialize(pwd):
 def close(pwd, db):
 
     salt = os.urandom(16)
-    key = crypt.derive_key(pwd, salt)
+    key = keygen.derive_key(pwd, salt)
 
     plaintext = json.dumps(db).encode('utf-8')
-    nonce, ciphertext = crypt_db.encrypt(plaintext, key)
+    nonce, ciphertext = crypt.encrypt(plaintext, key)
     with open(NAME_DB, "wb") as f:
         f.write(salt + nonce + ciphertext)
     
@@ -41,9 +42,9 @@ def retrieve(pwd):
     with open(NAME_DB, "rb") as f:
         salt = f.read(16)
         nonce = f.read(12)
-        key = crypt.derive_key(pwd, salt)
+        key = keygen.derive_key(pwd, salt)
         
-        plaintext = crypt_db.decrypt(key, nonce, f.read())
+        plaintext = crypt.decrypt(key, nonce, f.read())
         plaintext_j = json.loads(plaintext)
         print("Plaintext")
         print(plaintext_j)

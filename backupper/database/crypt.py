@@ -5,7 +5,6 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import os
 
 
-
 def encrypt(db_content: str, key: bytes):
     nonce = os.urandom(12)
     return nonce, AESGCM(key).encrypt(nonce, db_content, None)
