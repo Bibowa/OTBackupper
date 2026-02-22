@@ -14,11 +14,25 @@ def database_step():
         pwd_1 = getpass("Password: ")
 
         db = action.retrieve(pwd_1)
-        print(type(db))
-        #db["entries"] = [1]
 
-        a = obj_par.IgnitionPar("abcd1234")
-        db["entries"] = [a.to_json()]
+
+        #Creare una cartella
+        folder = obj_par.FolderPar("com-1")
+        db["entries"] = {folder.name : folder.structure}
+
+        
+        #Creare una obj dentro alla cartella
+        a = obj_par.IgnitionPar("ignition-1", "abcd1234")
+        db["entries"][folder.name][a.obj_name] = a.to_json()
+
+        b = obj_par.PostgresPar("postgres-1", 
+                                ip_address="10.10.10.10", 
+                                username="pippo", 
+                                password="pluto", 
+                                port=1234, 
+                                db_name="MiddlewareDB")
+    
+        db["entries"][folder.name][b.obj_name] = b.to_json()
 
         action.close(pwd_1, db)
 

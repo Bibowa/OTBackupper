@@ -8,7 +8,7 @@ import os
 def initialize(pwd):
 
     salt = os.urandom(16)
-    key = crypt.derive_key(pwd, salt)
+    key = keygen.derive_key(pwd, salt)
 
     plaintext = json.dumps(EMPTY_DB).encode('utf-8')
     nonce, ciphertext = crypt.encrypt(plaintext, key)
