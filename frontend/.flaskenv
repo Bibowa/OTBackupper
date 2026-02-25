@@ -1,0 +1,1 @@
+FLASK_APP=tecnip_portal.py

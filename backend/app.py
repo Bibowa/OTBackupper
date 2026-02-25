@@ -1,11 +1,11 @@
 # Gestione principali dei blocchi di codice. Organizzazione UI, backend, thread processi ecc...
-from backupper.core.process import database_step
+#from backupper.core.process import database_step
 
 
-def main():
+#def main():
 
     #1. Decripta database e ottieni le informazioni all'interno
-    database_step()
+    #database_step()
 
     #2. Serializza le informazioni sulle strutture delle classi
 
@@ -13,9 +13,16 @@ def main():
 
     #4. Salva le modifiche ricodificandole nel database
 
+from flask import Flask
+from flask_cors import CORS
+from backupper.routes.api_system import api_system
 
+app = Flask(__name__)
+CORS(app)
 
-if __name__ == "__main__":
-    main()
+app.register_blueprint(api_system, url_prefix='/api')
+
+if __name__ == '__main__':
+    app.run(debug=True, port=8000)
 
 

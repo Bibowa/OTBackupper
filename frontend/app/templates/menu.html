@@ -1,0 +1,84 @@
+    <!-- Sidebar header -->
+    <header class="sidebar-header">
+      <a href="#" class="header-logo">
+        <img src="logo.png" alt="CodingNepal">
+      </a>
+      <button class="toggler sidebar-toggler">
+        <span class="material-symbols-rounded">chevron_left</span>
+      </button>
+      <button class="toggler menu-toggler">
+        <span class="material-symbols-rounded">menu</span>
+      </button>
+    </header>
+    <nav class="sidebar-nav">
+      <!-- Primary top nav -->
+      <ul class="nav-list primary-nav">
+        <!-- 
+        <li class="nav-item">
+          <a href="/" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">dashboard</span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <span class="nav-tooltip">Dashboard</span>
+        </li> -->
+        {% if current_user.is_authenticated %}
+        <li class="nav-item">
+          <a href="/streamlit-page" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">calendar_today</span>
+            <span class="nav-label">Streamlit</span>
+          </a>
+          <span class="nav-tooltip">Streamlit</span>
+        </li>
+        {% endif %}
+        {% if current_user.is_authenticated %}
+        <li class="nav-item">
+          <a href="/print-assistance" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">calendar_today</span>
+            <span class="nav-label">Stampa Assistenza</span>
+          </a>
+          <span class="nav-tooltip">Stampa Assistenza</span>
+        </li>
+        {% endif %}
+        {% if current_user.is_authenticated %}
+        <li class="nav-item">
+          <a href="/disk" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">calendar_today</span>
+            <span class="nav-label">Stampa Assistenza</span>
+          </a>
+          <span class="nav-tooltip">Stampa Assistenza</span>
+        </li>
+        {% endif %}
+        
+      </ul>
+      <!-- Secondary bottom nav -->
+      
+      <ul class="nav-list secondary-nav">
+        {% if current_user.is_authenticated %}
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">account_circle</span>
+            <span class="nav-label">Profile</span>
+          </a>
+          <span class="nav-tooltip">Profile</span>
+        </li>
+        {% endif %}
+        {% if current_user.is_authenticated %}
+        <li class="nav-item">
+          <a href="/logout" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">logout</span>
+            <span class="nav-label">Logout</span>
+          </a>
+          <span class="nav-tooltip">Logout</span>
+        </li>
+        {% endif %}
+        {% if not current_user.is_authenticated %}
+        <li class="nav-item">
+          <a href="/login" class="nav-link">
+            <span class="nav-icon material-symbols-rounded">login</span>
+            <span class="nav-label">Login</span>
+          </a>
+          <span class="nav-tooltip">Login</span>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>

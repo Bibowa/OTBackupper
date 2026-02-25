@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+
+
+
+{% block content %}
+    <link rel="stylesheet" href="{{url_for('static', filename='table_assistance.css')}}">
+
+    
+
+    <div class="page-content">
+
+        <h1>Spazio Disco</h1>
+        <button id="btn-disk">Controlla disco</button>
+        <div id="result"></div>
+
+    </div>
+
+
+    <script src="{{url_for('static', filename='main.js')}}" type='module'></script>
+
+{% endblock %}
